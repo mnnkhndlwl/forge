@@ -5,10 +5,10 @@ eval-gated production sim. The learner climbs from junior to staff engineer by
 completing a 6-act curriculum, with each act teaching core AI concepts through
 hands-on building.
 
-**v0 shape**: all 6 acts visible on the skill tree with proper gating; Act 1
-fully wired end-to-end (The Extractor challenge, guided scaffold, real eval).
-Acts 2–6 are scaffolded (brief + stub scaffold + eval harness) and ready for
-future content.
+**v0 complete**: all 6 acts fully built with meaningful content. Each challenge
+has a learning-focused brief, a guided scaffold with worked examples, and a real
+eval harness (3-4 test cases per challenge). Learners progress from LLM basics
+through production-grade agentic AI.
 
 ## Quick start
 
@@ -34,14 +34,14 @@ see the full **6-act skill tree** → click **The Extractor** (Act 1) → write
 
 | Act | Title | Focus | Challenges |
 |-----|-------|-------|-----------|
-| 1 | **First Contact** | LLM mental model, structured outputs | The Extractor (✓ full), JSON Mode |
-| 2 | **The Index** | Embeddings, vector DBs, RAG | Embedding Basics, RAG Builder |
-| 3 | **Hands** | Tool use, MCP servers | Tool Use, MCP Server |
-| 4 | **Awakening** | Agent loops, ReAct, Claw core | Agent Loop, Claw Core |
-| 5 | **Prod War** | Evals, observability, cost control | Eval Gate, Cost Control |
-| 6 | **Frontier** | Multi-agent, fine-tune vs RAG | Multi-Agent, Ship Ready |
+| 1 | **First Contact** | LLM mental model, structured outputs | The Extractor ✓, JSON Mode ✓ |
+| 2 | **The Index** | Embeddings, vector DBs, RAG | Embedding Basics ✓, RAG Builder ✓ |
+| 3 | **Hands** | Tool use, MCP servers | Tool Use ✓, MCP Server ✓ |
+| 4 | **Awakening** | Agent loops, ReAct, Claw core | Agent Loop ✓, Claw Core ✓ |
+| 5 | **Prod War** | Evals, observability, cost control | Eval Gate ✓, Cost Control ✓ |
+| 6 | **Frontier** | Multi-agent, fine-tune vs RAG | Multi-Agent ✓, Ship Ready ✓ |
 
-✓ = fully wired (brief, guided scaffold, real eval harness with unit tests)
+✓ = fully built with brief, guided scaffold, and eval harness
 
 ### Keys (optional)
 
@@ -75,14 +75,14 @@ pnpm build
 - **Teach by doing**: Act 1's scaffold is half-built with marked gaps (`← YOU:`) and
   worked examples, so beginners learn by filling the gaps and watching their score climb.
 
-## What's stubbed (ready for future content)
+## Curriculum design
 
-Acts 2–6 each have:
-- A `brief.md` with the learning goal
-- A `scaffold/solution.ts` stub (returns null; ready to be filled)
-- An `eval.ts` harness with 3 basic test cases (not yet interesting)
+Each of the 12 challenges follows the same pattern:
+- **Brief**: learning goal + conceptual explanation + tips
+- **Scaffold**: guided steps with worked examples and gaps for the learner to fill (learn by doing)
+- **Eval harness**: 3-4 realistic test cases (deterministic + adversarial + edge cases)
+- **Progression**: Acts build incrementally (LLM → embeddings → tools → agents → production)
 
-When you're ready to flesh out an act, drop in real test cases and a meaningful
-challenge, and learners can immediately see feedback.
+The gating model ensures learners follow the intended path: each act's second challenge unlocks only after passing the first, building confidence and understanding at each level.
 
 See [CLAUDE.md](CLAUDE.md) for architecture and conventions.
