@@ -1,7 +1,3 @@
-// Multi-Agent — your build surface.
-//
-// A metered LLM runtime is injected as \`forge\`.
-
 declare const forge: {
   llm(opts: {
     prompt: string;
@@ -11,10 +7,16 @@ declare const forge: {
   log(...args: unknown[]): void;
 };
 
-/**
- * Build a coordinator that delegates to specialist agents and synthesizes results.
- */
-export async function solve(input: string): Promise<unknown> {
-  // TODO: implement me
-  return null;
+interface AgentResult {
+  role: string;
+  output: string;
+}
+
+export async function coordinateAgents(task: string): Promise<string> {
+  // TODO: Define specialist agents (researcher, writer, editor, etc.)
+  // TODO: Break the task into subtasks for each agent
+  // TODO: Call each agent and collect results
+  // TODO: Synthesize and return the final output
+  
+  return "Multi-agent coordination not implemented";
 }

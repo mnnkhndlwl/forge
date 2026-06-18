@@ -5,68 +5,54 @@ import type {
   LearnerModule,
 } from "@/lib/eval/types";
 
-type Solve = (input: string) => Promise<unknown>;
+type BuildEvalsFn = () => Promise<{ testCount: number; passRate: number }>;
 
 export async function runEval(
   mod: LearnerModule,
   forge: ForgeRuntime
 ): Promise<ChallengeResult> {
-  const solve = mod["solve"] as Solve | undefined;
+  const buildEvals = mod["buildEvals"] as BuildEvalsFn | undefined;
   const cases: CaseResult[] = [];
 
-  if (typeof solve !== "function") {
+  if (typeof buildEvals !== "function") {
     return {
-      cases: [
-        {
-          name: "export-check",
-          passed: false,
-          weight: 1,
-          detail: "Module does not export a function named \`solve\`.",
-        },
-      ],
+      cases: [{ name: "export-check", passed: false, weight: 1, detail: "No buildEvals export." }],
       score: 0,
       tokensUsed: 0,
       latencyMs: 0,
-      judgeFeedback: "No \`solve\` export found.",
+      judgeFeedback: "Export buildEvals().",
     };
   }
 
-  // Simple test cases
-  const testCases = [
-    { name: "basic", input: "test", expected: "ok" },
-    { name: "empty", input: "", expected: "empty" },
-    { name: "stress", input: "x".repeat(100), expected: "long" },
-  ];
-
   let quality = 0;
-  for (const t of testCases) {
-    try {
-      const result = await solve(t.input);
-      const passed = result !== null;
-      quality += passed ? 1 : 0;
-      cases.push({
-        name: t.name,
-        passed,
-        weight: 1,
-        detail: passed ? "Returned a result." : "Returned null.",
-      });
-    } catch (err) {
-      cases.push({
-        name: t.name,
-        passed: false,
-        weight: 1,
-        detail: `Error: ${(err as Error).message}`,
-      });
-    }
+
+  try {
+    const result = await buildEvals();
+    const hasTests = result.testCount > 0;
+    const hasRate = typeof result.passRate === "number";
+    const passed = hasTests && hasRate;
+    quality += passed ? 1 : 0;
+    cases.push({
+      name: "eval-creation",
+      passed,
+      weight: 1,
+      detail: passed ? `Created ${result.testCount} tests.` : "Missing test data.",
+    });
+  } catch (e) {
+    cases.push({
+      name: "eval-creation",
+      passed: false,
+      weight: 1,
+      detail: `Error: ${(e as Error).message}`,
+    });
   }
 
-  const score = Math.round((quality / testCases.length) * 100);
-
+  const score = Math.round(quality * 100);
   return {
     cases,
     score,
     tokensUsed: 0,
     latencyMs: 0,
-    judgeFeedback: "Stub implementation. Flesh out the solve() function.",
+    judgeFeedback: "Eval suite ready. Next: optimize costs.",
   };
 }

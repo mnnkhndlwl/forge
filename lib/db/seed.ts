@@ -98,7 +98,7 @@ async function main() {
   let nodeIdx = 0;
   const nodeIds: string[] = [];
   for (const spec of NODE_SPECS) {
-    const act = ACTS[spec.actIdx];
+    const act = ACTS[spec.actIdx]!;
     const nodeId = `node-${act.slug}-${spec.slug}`;
     nodeIds.push(nodeId);
 
@@ -244,7 +244,7 @@ async function main() {
       .insert(challenges)
       .values({
         id: spec.id,
-        nodeId: spec.nodeId,
+        nodeId: spec.nodeId!,
         briefPath: spec.briefPath,
         scaffoldPath: spec.scaffoldPath,
         evalPath: spec.evalPath,

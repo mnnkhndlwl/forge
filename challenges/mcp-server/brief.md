@@ -1,22 +1,28 @@
 # MCP Server
 
-**Act 3**
+**Act 3 · Hands (continued)**
 
-Build your own MCP server. Extend the model's abilities with custom tools.
+You've taught the model to use existing tools. Now build your own: create a
+Model Context Protocol (MCP) server that exposes custom tools to an LLM.
 
 ## Your task
 
-Implement the `solve()` function to pass all test cases within budget.
+Implement `setupMcpServer(): Promise<{ tools: string[], response: string }>` that:
 
-## Test cases
+1. Defines a set of **custom tools** (e.g. file reader, database query, API wrapper)
+2. Returns the list of tool names and a confirmation message
 
-Your implementation will be tested on:
-- Basic functionality
-- Edge cases
-- Performance under the token/latency budget
+This is simplified for learning — a real MCP server would handle tool invocation,
+error handling, and the full protocol. Here you're just scaffolding the interface.
 
-## Tips
+## Why this matters
 
-- Start simple, then refine based on eval feedback
-- Watch your token usage — cheaper solutions score higher
-- Use the hints in the scaffold to guide your approach
+MCP is the standard way to extend LLM capabilities. Instead of hardcoding every tool
+the model might need, you build a server that advertises what it can do. The model
+decides when to call which tools.
+
+## Hints
+
+- Define tools with names and descriptions
+- Return a confirmation that the server is ready
+- Think about what tools would be useful for your domain

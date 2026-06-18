@@ -1,22 +1,17 @@
 # Multi-Agent
 
-**Act 6**
+**Act 6 · Frontier**
 
-Orchestrate multiple specialized agents. Decompose complex tasks.
+Complex problems need specialist agents. Implement a coordinator that delegates
+tasks to specialized agents (researcher, writer, editor) and synthesizes results.
 
 ## Your task
 
-Implement the `solve()` function to pass all test cases within budget.
+Implement `coordinateAgents(task: string): Promise<string>` that:
 
-## Test cases
+1. Breaks the task into subtasks
+2. Dispatches each to a specialist agent
+3. Gathers results
+4. Synthesizes a final output
 
-Your implementation will be tested on:
-- Basic functionality
-- Edge cases
-- Performance under the token/latency budget
-
-## Tips
-
-- Start simple, then refine based on eval feedback
-- Watch your token usage — cheaper solutions score higher
-- Use the hints in the scaffold to guide your approach
+This is the cutting edge: multi-agent orchestration that scales to hard problems.

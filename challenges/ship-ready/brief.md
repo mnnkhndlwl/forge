@@ -1,22 +1,16 @@
 # Ship Ready
 
-**Act 6**
+**Act 6 · Frontier (final)**
 
-Take your agent to production. Observability, monitoring, incident response.
+Your agents work. Now ship them. Add observability (logging), monitoring (metrics),
+and error handling so you can run them reliably in production.
 
 ## Your task
 
-Implement the `solve()` function to pass all test cases within budget.
+Implement `instrumentAgent(agent: Function): Function` that:
 
-## Test cases
+1. Wraps an agent function with logging
+2. Tracks metrics (latency, tokens, errors)
+3. Returns the instrumented agent
 
-Your implementation will be tested on:
-- Basic functionality
-- Edge cases
-- Performance under the token/latency budget
-
-## Tips
-
-- Start simple, then refine based on eval feedback
-- Watch your token usage — cheaper solutions score higher
-- Use the hints in the scaffold to guide your approach
+This is the final step: taking a research agent and making it production-ready.

@@ -1,7 +1,3 @@
-// MCP Server — your build surface.
-//
-// A metered LLM runtime is injected as \`forge\`.
-
 declare const forge: {
   llm(opts: {
     prompt: string;
@@ -11,10 +7,30 @@ declare const forge: {
   log(...args: unknown[]): void;
 };
 
-/**
- * Create a Model Context Protocol server that exposes tools to an LLM.
- */
-export async function solve(input: string): Promise<unknown> {
-  // TODO: implement me
-  return null;
+interface Tool {
+  name: string;
+  description: string;
+  args: Record<string, string>;
+}
+
+interface ServerResponse {
+  tools: string[];
+  response: string;
+}
+
+export async function setupMcpServer(): Promise<ServerResponse> {
+  // TODO: Define custom tools
+  // Example:
+  //   const tools: Tool[] = [
+  //     { name: "readFile", description: "Read file contents", args: { path: "string" } },
+  //     { name: "queryDB", description: "Query database", args: { query: "string" } },
+  //   ];
+  
+  const tools: Tool[] = [];
+
+  // TODO: Return the tool names and a confirmation message
+  return {
+    tools: tools.map((t) => t.name),
+    response: `MCP server ready with ${tools.length} tools.`,
+  };
 }

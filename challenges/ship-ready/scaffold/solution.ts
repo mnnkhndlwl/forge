@@ -1,7 +1,3 @@
-// Ship Ready — your build surface.
-//
-// A metered LLM runtime is injected as \`forge\`.
-
 declare const forge: {
   llm(opts: {
     prompt: string;
@@ -11,10 +7,20 @@ declare const forge: {
   log(...args: unknown[]): void;
 };
 
-/**
- * Add production-grade logging, metrics, and error handling to an agent.
- */
-export async function solve(input: string): Promise<unknown> {
-  // TODO: implement me
-  return null;
+interface Metrics {
+  latencyMs: number;
+  tokensUsed: number;
+  errorCount: number;
+}
+
+export async function instrumentAgent(
+  agent: (prompt: string) => Promise<string>
+): Promise<(prompt: string) => Promise<string>> {
+  // TODO: Return a wrapped version of the agent that:
+  //   1. Logs the input and output
+  //   2. Measures latency
+  //   3. Catches and logs errors
+  //   4. Tracks metrics
+  
+  return agent; // placeholder: return unwrapped
 }

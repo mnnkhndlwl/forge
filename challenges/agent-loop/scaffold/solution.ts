@@ -1,7 +1,3 @@
-// Agent Loop — your build surface.
-//
-// A metered LLM runtime is injected as \`forge\`.
-
 declare const forge: {
   llm(opts: {
     prompt: string;
@@ -11,10 +7,26 @@ declare const forge: {
   log(...args: unknown[]): void;
 };
 
-/**
- * Build a plan/act/observe loop where the model decides its next move.
- */
-export async function solve(input: string): Promise<unknown> {
-  // TODO: implement me
-  return null;
+interface AgentState {
+  problem: string;
+  history: Array<{ thought: string; action: string; result: string }>;
+  done: boolean;
+}
+
+export async function solve(problem: string): Promise<string> {
+  const state: AgentState = {
+    problem,
+    history: [],
+    done: false,
+  };
+
+  // TODO: Implement the ReAct loop (max 5 iterations)
+  // Each iteration:
+  //   1. Ask the model to think and decide on an action (search/calculate/think)
+  //   2. Parse the action
+  //   3. Simulate it (stub implementation)
+  //   4. Add to history
+  //   5. Check if done
+  
+  return "Agent loop not implemented";
 }

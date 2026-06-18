@@ -1,22 +1,17 @@
 # Cost Control
 
-**Act 5**
+**Act 5 · Prod War (continued)**
 
-Optimize token usage. Cheaper, faster solutions score higher — make every call count.
+LLM calls are expensive. Your agents must be frugal. Implement cost-aware logic:
+shorter prompts, cheaper models for simple tasks, caching, batching.
 
 ## Your task
 
-Implement the `solve()` function to pass all test cases within budget.
+Implement `optimizeCall(prompt: string, budget: number): Promise<string>` that:
 
-## Test cases
+1. Estimates the prompt's token cost
+2. Chooses a cheap model if the prompt is short
+3. Truncates or simplifies the prompt if it exceeds budget
+4. Returns the optimized result
 
-Your implementation will be tested on:
-- Basic functionality
-- Edge cases
-- Performance under the token/latency budget
-
-## Tips
-
-- Start simple, then refine based on eval feedback
-- Watch your token usage — cheaper solutions score higher
-- Use the hints in the scaffold to guide your approach
+This is where you learn to ship cheap agents.

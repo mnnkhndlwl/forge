@@ -5,68 +5,122 @@ import type {
   LearnerModule,
 } from "@/lib/eval/types";
 
-type Solve = (input: string) => Promise<unknown>;
+type EmbedFn = (
+  text: string,
+  docs: string[]
+) => Promise<{ docIndex: number; similarity: number }>;
 
 export async function runEval(
   mod: LearnerModule,
   forge: ForgeRuntime
 ): Promise<ChallengeResult> {
-  const solve = mod["solve"] as Solve | undefined;
+  const embed = mod["embed"] as EmbedFn | undefined;
   const cases: CaseResult[] = [];
 
-  if (typeof solve !== "function") {
+  if (typeof embed !== "function") {
     return {
       cases: [
         {
           name: "export-check",
           passed: false,
           weight: 1,
-          detail: "Module does not export a function named \`solve\`.",
+          detail: "Module does not export a function named `embed`.",
         },
       ],
       score: 0,
       tokensUsed: 0,
       latencyMs: 0,
-      judgeFeedback: "No \`solve\` export found.",
+      judgeFeedback: "No `embed` export found.",
     };
   }
 
-  // Simple test cases
-  const testCases = [
-    { name: "basic", input: "test", expected: "ok" },
-    { name: "empty", input: "", expected: "empty" },
-    { name: "stress", input: "x".repeat(100), expected: "long" },
-  ];
-
+  const fnStart = Date.now();
   let quality = 0;
-  for (const t of testCases) {
-    try {
-      const result = await solve(t.input);
-      const passed = result !== null;
-      quality += passed ? 1 : 0;
-      cases.push({
-        name: t.name,
-        passed,
-        weight: 1,
-        detail: passed ? "Returned a result." : "Returned null.",
-      });
-    } catch (err) {
-      cases.push({
-        name: t.name,
-        passed: false,
-        weight: 1,
-        detail: `Error: ${(err as Error).message}`,
-      });
-    }
+
+  // Test 1: Exact match
+  try {
+    const result = await embed("hello world", [
+      "goodbye",
+      "hello world",
+      "foo bar",
+    ]);
+    const passed = result.docIndex === 1; // second doc matches exactly
+    quality += passed ? 1 : 0.5;
+    cases.push({
+      name: "exact-match",
+      passed,
+      weight: 1,
+      detail: passed
+        ? "Found the exact match."
+        : `Expected docIndex=1, got ${result.docIndex}`,
+    });
+  } catch (err) {
+    cases.push({
+      name: "exact-match",
+      passed: false,
+      weight: 1,
+      detail: `Error: ${(err as Error).message}`,
+    });
   }
 
-  const score = Math.round((quality / testCases.length) * 100);
+  // Test 2: Semantic match (paraphrased)
+  try {
+    const result = await embed("a feline animal", [
+      "car",
+      "cat",
+      "dog",
+      "dog is man's best friend",
+    ]);
+    const passed = result.docIndex === 1; // "cat" is semantically closest to "feline"
+    quality += passed ? 1 : 0.3; // partial credit if close
+    cases.push({
+      name: "semantic-match",
+      passed,
+      weight: 1,
+      detail: passed
+        ? "Semantic match found."
+        : `Expected docIndex=1 (cat), got ${result.docIndex}`,
+    });
+  } catch (err) {
+    cases.push({
+      name: "semantic-match",
+      passed: false,
+      weight: 1,
+      detail: `Error: ${(err as Error).message}`,
+    });
+  }
+
+  // Test 3: Short docs (edge case)
+  try {
+    const result = await embed("cat", ["a", "b", "c"]);
+    const passed = result.docIndex >= 0 && result.docIndex <= 2;
+    quality += passed ? 0.5 : 0;
+    cases.push({
+      name: "short-docs",
+      passed,
+      weight: 1,
+      detail: passed ? "Handled short docs." : "Failed on edge case.",
+    });
+  } catch (err) {
+    cases.push({
+      name: "short-docs",
+      passed: false,
+      weight: 1,
+      detail: `Error: ${(err as Error).message}`,
+    });
+  }
+
+  const latencyMs = Date.now() - fnStart;
+  const score = Math.round((quality / 3) * 100);
 
   return {
     cases,
     score,
     tokensUsed: 0,
-    latencyMs: 0,
-    judgeFeedback: "Stub implementation. Flesh out the solve() function.",
+    latencyMs,
+    judgeFeedback:
+      score >= 75
+        ? "Good embedding logic. Optimize token usage next."
+        : "Check cosine similarity computation and doc matching.",
   };
 }

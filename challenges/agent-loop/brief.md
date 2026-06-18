@@ -1,22 +1,24 @@
 # Agent Loop
 
-**Act 4**
+**Act 4 · Awakening**
 
-Implement the ReAct loop: Reason → Act → Observe. The foundation of agentic behavior.
+You've given the model tools. Now teach it to *think*. An agent loop implements
+ReAct: **Reason** (what should I do?), **Act** (call a tool), **Observe** (what
+happened?), repeat until the goal is reached.
 
 ## Your task
 
-Implement the `solve()` function to pass all test cases within budget.
+Implement `solve(problem: string): Promise<string>` that runs a ReAct loop:
 
-## Test cases
+1. Ask the model to reason about the problem
+2. Extract the tool/action it wants to take
+3. Simulate the action and get a result
+4. Feed the result back and ask the model to reason again
+5. Repeat until the model says "done" or 5 iterations max
 
-Your implementation will be tested on:
-- Basic functionality
-- Edge cases
-- Performance under the token/latency budget
+Available actions: `search`, `calculate`, `think`.
 
-## Tips
+## Why this matters
 
-- Start simple, then refine based on eval feedback
-- Watch your token usage — cheaper solutions score higher
-- Use the hints in the scaffold to guide your approach
+This is the foundation of agentic AI. Instead of one-shot answers, the agent
+iterates: reason → act → observe → reason again. This loop solves harder problems.

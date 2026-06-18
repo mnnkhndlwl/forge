@@ -1,7 +1,3 @@
-// Cost Control — your build surface.
-//
-// A metered LLM runtime is injected as \`forge\`.
-
 declare const forge: {
   llm(opts: {
     prompt: string;
@@ -11,10 +7,14 @@ declare const forge: {
   log(...args: unknown[]): void;
 };
 
-/**
- * Refactor an agent loop to stay within strict token/latency budgets.
- */
-export async function solve(input: string): Promise<unknown> {
-  // TODO: implement me
-  return null;
+export async function optimizeCall(
+  prompt: string,
+  budget: number
+): Promise<string> {
+  // TODO: Estimate tokens (rough: ~1 token per 4 chars)
+  // TODO: If prompt is short, use a cheap model (e.g. haiku)
+  // TODO: If over budget, truncate or simplify
+  // TODO: Call the model and return the result
+  
+  return "Not optimized";
 }

@@ -1,7 +1,3 @@
-// Claw Core — your build surface.
-//
-// A metered LLM runtime is injected as \`forge\`.
-
 declare const forge: {
   llm(opts: {
     prompt: string;
@@ -11,10 +7,15 @@ declare const forge: {
   log(...args: unknown[]): void;
 };
 
-/**
- * Implement an agent loop that reads test output and iteratively fixes code.
- */
-export async function solve(input: string): Promise<unknown> {
-  // TODO: implement me
-  return null;
+export async function clawFix(
+  code: string,
+  testOutput: string
+): Promise<string> {
+  // TODO: Analyze the test failure and propose a fix
+  // Steps:
+  //   1. Ask the model to explain the failure
+  //   2. Ask it to propose a fix to the code
+  //   3. Return the fixed code (wrapped in code blocks)
+  
+  return code; // placeholder
 }
