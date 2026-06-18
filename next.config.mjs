@@ -5,7 +5,12 @@ const nextConfig = {
   // client bundle. The eval harness + reference solution must never reach the browser.
   // (Next 14 nests this under `experimental`.)
   experimental: {
-    serverComponentsExternalPackages: ["postgres", "@anthropic-ai/sdk"],
+    serverComponentsExternalPackages: [
+      "postgres",
+      "@anthropic-ai/sdk",
+      "esbuild",
+      "e2b",
+    ],
   },
 };
 

@@ -9,7 +9,7 @@ import {
   serial,
 } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
-import type { ChallengeResult } from "@/lib/eval/types";
+import type { AttemptResultJson } from "@/lib/eval/types";
 
 // ---------------------------------------------------------------------------
 // Enums
@@ -103,7 +103,7 @@ export const attempts = pgTable("attempts", {
   score: integer("score"),
   tokensUsed: integer("tokens_used"),
   latencyMs: integer("latency_ms"),
-  resultJson: jsonb("result_json").$type<ChallengeResult | null>(),
+  resultJson: jsonb("result_json").$type<AttemptResultJson | null>(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),

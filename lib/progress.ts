@@ -160,3 +160,28 @@ export async function nodeIdForChallenge(
     .limit(1);
   return rows[0]?.nodeId ?? null;
 }
+
+/**
+ * Is the node owning this challenge unlocked (or already passed) for the user?
+ * Ensures progress rows exist first so a never-visited user is handled.
+ */
+export async function isNodeUnlockedForChallenge(
+  userId: string,
+  challengeId: string
+): Promise<boolean> {
+  await ensureProgress(userId);
+  const nodeId = await nodeIdForChallenge(challengeId);
+  if (!nodeId) return false;
+  const rows = await db
+    .select({ status: schema.progress.status })
+    .from(schema.progress)
+    .where(
+      and(
+        eq(schema.progress.userId, userId),
+        eq(schema.progress.nodeId, nodeId)
+      )
+    )
+    .limit(1);
+  const status = rows[0]?.status;
+  return status === "unlocked" || status === "passed";
+}

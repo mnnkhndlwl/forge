@@ -23,6 +23,25 @@ export const challengeResultSchema = z.object({
 export type CaseResult = z.infer<typeof caseResultSchema>;
 export type ChallengeResult = z.infer<typeof challengeResultSchema>;
 
+// What we persist in attempts.resultJson and hand to the UI. Self-contained
+// (no imports from scorer) to keep this module dependency-free.
+export interface AttemptResultJson {
+  result: ChallengeResult;
+  grade: {
+    status: "passed" | "failed";
+    reasons: string[];
+    overBudgetTokens: boolean;
+    overBudgetLatency: boolean;
+    metBar: boolean;
+  };
+  budget: { maxTokens: number; maxLatencyMs: number };
+  passBar: number;
+  /** true when the offline dev heuristic stood in for the real model. */
+  mocked: boolean;
+  logs: string[];
+  error?: { kind: string; message: string };
+}
+
 // ---------------------------------------------------------------------------
 // The `forge` runtime injected into the sandbox. Both the learner's code and
 // the eval harness call the SAME metered llm — this is the single chokepoint

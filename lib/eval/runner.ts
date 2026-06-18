@@ -1,8 +1,29 @@
 import { loadChallenge, loadEvalSource } from "@/lib/challenges/loader";
 import { getSandbox, SandboxError } from "@/lib/sandbox";
 import { MeteredLLM, anthropicTransport, type Transport } from "@/lib/llm/client";
+import { devHeuristicTransport } from "@/lib/llm/dev-transport";
 import { gradeAttempt, type Grade } from "./scorer";
 import type { ChallengeResult } from "./types";
+
+/**
+ * Pick the model transport: a real Anthropic key always wins; otherwise (dev
+ * only) fall back to the offline heuristic so the loop runs without keys.
+ */
+export function defaultTransport(): { transport: Transport; mocked: boolean } {
+  if (process.env.ANTHROPIC_API_KEY) {
+    return { transport: anthropicTransport, mocked: false };
+  }
+  if (process.env.NODE_ENV !== "production") {
+    return { transport: devHeuristicTransport, mocked: true };
+  }
+  // prod with no key: surface a clear error via the runner's catch path.
+  return {
+    transport: () => {
+      throw new Error("ANTHROPIC_API_KEY is not set.");
+    },
+    mocked: false,
+  };
+}
 
 // ---------------------------------------------------------------------------
 // The eval runner: load challenge -> meter -> sandbox -> grade. This is the
@@ -15,6 +36,8 @@ export interface RunOutcome {
   grade: Grade;
   logs: string[];
   sandbox: string;
+  /** true when the offline dev heuristic stood in for the real model. */
+  mocked: boolean;
   error?: { kind: string; message: string };
 }
 
@@ -31,10 +54,14 @@ export async function runChallenge(
   const { spec } = await loadChallenge(challengeId);
   const evalSource = await loadEvalSource(challengeId);
 
+  const picked = opts.transport
+    ? { transport: opts.transport, mocked: false }
+    : defaultTransport();
+
   // hard ceiling well above budget so a runaway loop is bounded but a normal
   // over-budget submission still produces a measurable overage.
   const meter = new MeteredLLM({
-    transport: opts.transport ?? anthropicTransport,
+    transport: picked.transport,
     hardCapTokens: spec.budget.maxTokens * 6,
     defaultMaxTokens: 512,
   });
@@ -61,7 +88,13 @@ export async function runChallenge(
       spec.passBar
     );
 
-    return { result: finalResult, grade, logs, sandbox: sandbox.name };
+    return {
+      result: finalResult,
+      grade,
+      logs,
+      sandbox: sandbox.name,
+      mocked: picked.mocked,
+    };
   } catch (err) {
     const kind = err instanceof SandboxError ? err.kind : "runtime";
     const message = (err as Error).message;
@@ -92,6 +125,7 @@ export async function runChallenge(
       grade,
       logs: [],
       sandbox: sandbox.name,
+      mocked: picked.mocked,
       error: { kind, message },
     };
   }
