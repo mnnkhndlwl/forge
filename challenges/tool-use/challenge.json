@@ -1,0 +1,6 @@
+{
+  "id": "tool-use",
+  "title": "Tool Use",
+  "entry": "solution.ts",
+  "exportName": "solve"
+}

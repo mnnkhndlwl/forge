@@ -1,0 +1,6 @@
+{
+  "id": "json-mode",
+  "title": "JSON Mode",
+  "entry": "solution.ts",
+  "exportName": "solve"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "agent-loop",
+  "title": "Agent Loop",
+  "entry": "solution.ts",
+  "exportName": "solve"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "ship-ready",
+  "title": "Ship Ready",
+  "entry": "solution.ts",
+  "exportName": "solve"
+}

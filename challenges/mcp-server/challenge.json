@@ -1,0 +1,6 @@
+{
+  "id": "mcp-server",
+  "title": "MCP Server",
+  "entry": "solution.ts",
+  "exportName": "solve"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "claw-core",
+  "title": "Claw Core",
+  "entry": "solution.ts",
+  "exportName": "solve"
+}

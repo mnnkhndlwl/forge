@@ -1,0 +1,6 @@
+{
+  "id": "cost-control",
+  "title": "Cost Control",
+  "entry": "solution.ts",
+  "exportName": "solve"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "eval-gate",
+  "title": "Eval Gate",
+  "entry": "solution.ts",
+  "exportName": "solve"
+}

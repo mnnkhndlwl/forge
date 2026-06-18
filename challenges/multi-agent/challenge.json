@@ -1,0 +1,6 @@
+{
+  "id": "multi-agent",
+  "title": "Multi-Agent",
+  "entry": "solution.ts",
+  "exportName": "solve"
+}
