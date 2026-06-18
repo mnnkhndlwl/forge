@@ -2,5 +2,5 @@
   "id": "embedding-basics",
   "title": "Embedding Basics",
   "entry": "solution.ts",
-  "exportName": "solve"
+  "exportName": "embed"
 }

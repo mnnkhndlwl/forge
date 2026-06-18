@@ -2,5 +2,5 @@
   "id": "rag-builder",
   "title": "RAG Builder",
   "entry": "solution.ts",
-  "exportName": "solve"
+  "exportName": "retrieveAugment"
 }
