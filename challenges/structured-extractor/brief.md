@@ -6,6 +6,10 @@ Welcome to your first shift. The data team keeps dumping messy free-form text on
 us — email signatures, scraped bios, forwarded intros — and they want clean,
 structured records out the other side. That's your job.
 
+> **New to this?** The editor isn't blank — it's a half-built `extract` broken
+> into 4 numbered STEPS. Two are done for you as worked examples; you fill the
+> two marked `← YOU:`. Run Eval after each step and watch your score climb.
+
 ## Your task
 
 Implement:
