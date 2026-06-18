@@ -1,0 +1,9 @@
+{
+  "id": "structured-extractor",
+  "actSlug": "first-contact",
+  "title": "The Extractor",
+  "budget": { "maxTokens": 1500, "maxLatencyMs": 8000 },
+  "passBar": 80,
+  "entry": "solution.ts",
+  "exportName": "extract"
+}
