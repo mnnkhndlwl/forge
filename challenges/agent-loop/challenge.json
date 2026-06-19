@@ -1,6 +1,9 @@
 {
   "id": "agent-loop",
+  "actSlug": "awakening",
   "title": "Agent Loop",
+  "budget": { "maxTokens": 2200, "maxLatencyMs": 10000 },
+  "passBar": 75,
   "entry": "solution.ts",
   "exportName": "solve"
 }

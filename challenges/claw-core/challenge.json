@@ -1,6 +1,9 @@
 {
   "id": "claw-core",
+  "actSlug": "awakening",
   "title": "Claw Core",
+  "budget": { "maxTokens": 4000, "maxLatencyMs": 15000 },
+  "passBar": 70,
   "entry": "solution.ts",
   "exportName": "clawFix"
 }

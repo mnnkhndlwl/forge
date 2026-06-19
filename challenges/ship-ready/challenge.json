@@ -1,6 +1,9 @@
 {
   "id": "ship-ready",
+  "actSlug": "frontier",
   "title": "Ship Ready",
+  "budget": { "maxTokens": 2500, "maxLatencyMs": 12000 },
+  "passBar": 70,
   "entry": "solution.ts",
   "exportName": "instrumentAgent"
 }

@@ -42,12 +42,10 @@ export async function ensureProgress(userId: string): Promise<void> {
   const toInsert = allNodes
     .filter((n) => !byNode.has(n.id))
     .map((n) => {
-      const unlocked =
-        n.prereqNodeId === null || passedNodeIds.has(n.prereqNodeId);
       return {
         userId,
         nodeId: n.id,
-        status: (unlocked ? "unlocked" : "locked") as NodeStatus,
+        status: "unlocked" as NodeStatus,
       };
     });
 
@@ -141,7 +139,7 @@ export async function getSkillTree(userId: string): Promise<SkillTreeAct[]> {
         title: n.title,
         kind: n.kind,
         order: n.order,
-        status: (n.status ?? "locked") as NodeStatus,
+        status: (n.status ?? "unlocked") as NodeStatus,
         challengeId: n.challengeId,
       })),
     });

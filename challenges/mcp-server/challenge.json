@@ -1,6 +1,9 @@
 {
   "id": "mcp-server",
+  "actSlug": "hands",
   "title": "MCP Server",
+  "budget": { "maxTokens": 2500, "maxLatencyMs": 11000 },
+  "passBar": 70,
   "entry": "solution.ts",
   "exportName": "setupMcpServer"
 }

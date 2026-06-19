@@ -1,6 +1,9 @@
 {
   "id": "multi-agent",
+  "actSlug": "frontier",
   "title": "Multi-Agent",
+  "budget": { "maxTokens": 3500, "maxLatencyMs": 14000 },
+  "passBar": 70,
   "entry": "solution.ts",
   "exportName": "coordinateAgents"
 }

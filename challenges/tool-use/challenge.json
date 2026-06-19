@@ -1,6 +1,9 @@
 {
   "id": "tool-use",
+  "actSlug": "hands",
   "title": "Tool Use",
+  "budget": { "maxTokens": 1800, "maxLatencyMs": 9000 },
+  "passBar": 75,
   "entry": "solution.ts",
   "exportName": "toolUse"
 }

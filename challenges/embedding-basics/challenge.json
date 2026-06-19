@@ -1,6 +1,9 @@
 {
   "id": "embedding-basics",
+  "actSlug": "the-index",
   "title": "Embedding Basics",
+  "budget": { "maxTokens": 2000, "maxLatencyMs": 10000 },
+  "passBar": 75,
   "entry": "solution.ts",
   "exportName": "embed"
 }

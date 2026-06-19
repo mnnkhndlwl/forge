@@ -67,24 +67,24 @@ const NODE_SPECS = [
   { actIdx: 0, order: 1, slug: "the-extractor", title: "The Extractor", kind: "challenge", challengeId: CHALLENGE_IDS.structuredExtractor, prereq: null },
   { actIdx: 0, order: 2, slug: "json-mode", title: "JSON Mode", kind: "lesson", challengeId: CHALLENGE_IDS.jsonMode, prereq: 0 },
 
-  // Act 2
-  { actIdx: 1, order: 1, slug: "embedding-basics", title: "Embedding Basics", kind: "challenge", challengeId: CHALLENGE_IDS.embeddingBasics, prereq: null },
+  // Act 2 (gated behind Act 1)
+  { actIdx: 1, order: 1, slug: "embedding-basics", title: "Embedding Basics", kind: "challenge", challengeId: CHALLENGE_IDS.embeddingBasics, prereq: 1 },
   { actIdx: 1, order: 2, slug: "rag-builder", title: "RAG Builder", kind: "challenge", challengeId: CHALLENGE_IDS.ragBuilder, prereq: 2 },
 
-  // Act 3
-  { actIdx: 2, order: 1, slug: "tool-use", title: "Tool Use", kind: "challenge", challengeId: CHALLENGE_IDS.toolUse, prereq: null },
+  // Act 3 (gated behind Act 2)
+  { actIdx: 2, order: 1, slug: "tool-use", title: "Tool Use", kind: "challenge", challengeId: CHALLENGE_IDS.toolUse, prereq: 3 },
   { actIdx: 2, order: 2, slug: "mcp-server", title: "MCP Server", kind: "challenge", challengeId: CHALLENGE_IDS.mcpServer, prereq: 4 },
 
-  // Act 4
-  { actIdx: 3, order: 1, slug: "agent-loop", title: "Agent Loop", kind: "challenge", challengeId: CHALLENGE_IDS.agentLoop, prereq: null },
+  // Act 4 (gated behind Act 3)
+  { actIdx: 3, order: 1, slug: "agent-loop", title: "Agent Loop", kind: "challenge", challengeId: CHALLENGE_IDS.agentLoop, prereq: 5 },
   { actIdx: 3, order: 2, slug: "claw-core", title: "Claw Core", kind: "challenge", challengeId: CHALLENGE_IDS.clawCore, prereq: 6 },
 
-  // Act 5
-  { actIdx: 4, order: 1, slug: "eval-gate", title: "Eval Gate", kind: "challenge", challengeId: CHALLENGE_IDS.evalGate, prereq: null },
+  // Act 5 (gated behind Act 4)
+  { actIdx: 4, order: 1, slug: "eval-gate", title: "Eval Gate", kind: "challenge", challengeId: CHALLENGE_IDS.evalGate, prereq: 7 },
   { actIdx: 4, order: 2, slug: "cost-control", title: "Cost Control", kind: "challenge", challengeId: CHALLENGE_IDS.costControl, prereq: 8 },
 
-  // Act 6
-  { actIdx: 5, order: 1, slug: "multi-agent", title: "Multi-Agent", kind: "challenge", challengeId: CHALLENGE_IDS.multiAgent, prereq: null },
+  // Act 6 (gated behind Act 5)
+  { actIdx: 5, order: 1, slug: "multi-agent", title: "Multi-Agent", kind: "challenge", challengeId: CHALLENGE_IDS.multiAgent, prereq: 9 },
   { actIdx: 5, order: 2, slug: "ship-ready", title: "Ship Ready", kind: "challenge", challengeId: CHALLENGE_IDS.shipReady, prereq: 10 },
 ];
 

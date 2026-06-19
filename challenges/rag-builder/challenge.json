@@ -1,6 +1,9 @@
 {
   "id": "rag-builder",
+  "actSlug": "the-index",
   "title": "RAG Builder",
+  "budget": { "maxTokens": 3000, "maxLatencyMs": 12000 },
+  "passBar": 70,
   "entry": "solution.ts",
   "exportName": "retrieveAugment"
 }

@@ -1,6 +1,9 @@
 {
   "id": "eval-gate",
+  "actSlug": "prod-war",
   "title": "Eval Gate",
+  "budget": { "maxTokens": 2000, "maxLatencyMs": 10000 },
+  "passBar": 75,
   "entry": "solution.ts",
   "exportName": "buildEvals"
 }
